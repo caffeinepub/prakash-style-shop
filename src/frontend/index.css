@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ────────────────────────────────────────────────────────────
+   PRAKASH HAIR STYLE — Design Tokens
+   Premium dark barbershop aesthetic
+   Palette: Deep charcoal bg, warm gold accent, crisp white text
+   ──────────────────────────────────────────────────────────── */
+
+/* Playfair Display — Display / Heading font */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* General Sans — Body font */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Dark theme (default — premium barbershop) */
+    --background: 0.13 0.005 45;
+    --foreground: 0.96 0.01 85;
+
+    --card: 0.18 0.008 45;
+    --card-foreground: 0.96 0.01 85;
+
+    --popover: 0.18 0.008 45;
+    --popover-foreground: 0.96 0.01 85;
+
+    /* Gold/amber as primary */
+    --primary: 0.78 0.16 75;
+    --primary-foreground: 0.10 0.01 45;
+
+    --secondary: 0.22 0.008 45;
+    --secondary-foreground: 0.96 0.01 85;
+
+    --muted: 0.20 0.005 45;
+    --muted-foreground: 0.55 0.015 75;
+
+    --accent: 0.78 0.16 75;
+    --accent-foreground: 0.10 0.01 45;
+
+    --destructive: 0.577 0.245 27;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.25 0.01 55;
+    --input: 0.25 0.01 55;
+    --ring: 0.78 0.16 75;
+
+    /* Chart colors */
+    --chart-1: 0.78 0.16 75;
+    --chart-2: 0.65 0.12 85;
+    --chart-3: 0.5 0.08 65;
+    --chart-4: 0.40 0.06 55;
+    --chart-5: 0.30 0.04 45;
+
+    /* Sidebar */
+    --sidebar: 0.15 0.007 45;
+    --sidebar-foreground: 0.96 0.01 85;
+    --sidebar-primary: 0.78 0.16 75;
+    --sidebar-primary-foreground: 0.10 0.01 45;
+    --sidebar-accent: 0.22 0.008 45;
+    --sidebar-accent-foreground: 0.96 0.01 85;
+    --sidebar-border: 0.25 0.01 55;
+    --sidebar-ring: 0.78 0.16 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .font-body {
+    font-family: "General Sans", system-ui, sans-serif;
+  }
+
+  .gold-text {
+    color: oklch(0.78 0.16 75);
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, oklch(0.78 0.16 75), oklch(0.88 0.13 85), oklch(0.72 0.18 65));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px oklch(0 0 0 / 0.5), 0 0 30px oklch(0.78 0.16 75 / 0.15);
+    border-color: oklch(0.78 0.16 75 / 0.5);
+  }
+
+  .section-divider {
+    background: linear-gradient(90deg, transparent, oklch(0.78 0.16 75 / 0.4), transparent);
+    height: 1px;
+    width: 100%;
+  }
+
+  .noise-bg {
+    position: relative;
+  }
+
+  .noise-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 0;
+  }
+}
